@@ -1,0 +1,19 @@
+{
+  "name": "@upscalerjs/shared",
+  "private": true,
+  "scripts": {
+    "test": "wireit"
+  },
+  "wireit": {
+    "test": {
+      "command": "vitest -c vite.config.ts"
+    }
+  },
+  "dependencies": {
+    "@tensorflow/tfjs-core": "~4.22.0"
+  },
+  "devDependencies": {
+    "vitest": "^4.0.0",
+    "wireit": "^0.14.0"
+  }
+}

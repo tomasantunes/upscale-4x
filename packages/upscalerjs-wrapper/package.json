@@ -1,0 +1,11 @@
+{
+  "name": "upscalerjs",
+  "version": "1.0.0",
+  "description": "Wrapper for UpscalerJS",
+  "main": "index.js",
+  "dependencies": {
+    "upscaler": "workspace:*"
+  },
+  "author": "",
+  "license": "MIT"
+}

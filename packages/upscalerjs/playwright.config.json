@@ -1,0 +1,7 @@
+{
+  "cov": true,
+  "browser": "chromium",
+  "input": [
+    "src/browser/image.playwright.browser.test.ts"
+  ]
+}

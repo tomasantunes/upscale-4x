@@ -1,0 +1,11 @@
+{
+  "name": "@upscalerjs/workers.shared",
+  "version": "1.0.0-beta.10",
+  "main": "./src/index.ts",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.0.0",
+    "typescript": "^5.1.6",
+    "wrangler": "^4.100.0"
+  },
+  "private": true
+}

@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "target": "ESNext",
+    "experimentalDecorators": true,
+    "module": "esnext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+  }
+}

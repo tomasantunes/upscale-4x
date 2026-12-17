@@ -1,0 +1,71 @@
+{
+  "name": "@internals/common",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./models": "./dist/models.js",
+    "./package-json": "./dist/package-json.js",
+    "./tmp-dir": "./dist/tmp-dir.js",
+    "./constants": "./dist/directories.js",
+    "./logger": "./dist/logger.js",
+    "./git": "./dist/git.js",
+    "./packages": "./dist/packages.js",
+    "./npm": "./dist/npm.js",
+    "./get-hashed-name": "./dist/get-hashed-name.js",
+    "./tfjs-library": "./dist/tfjs-library.js",
+    "./types": "./dist/types.js",
+    "./fs": "./dist/fs.js",
+    "./get-template": "./dist/get-template.js",
+    "./get-port": "./dist/get-port.js",
+    "./pluralize": "./dist/pluralize.js"
+  },
+  "version": "0.1.0",
+  "description": "Constants and shared utility functions for the UpscalerJS monorepo",
+  "author": "Kevin Scott",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^6.0.0",
+    "ejs": "^3.1.9",
+    "fs-extra": "^11.4.0",
+    "get-port": "^7.0.0",
+    "wireit": "^0.14.0"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.2",
+    "vitest-mock-process": "^1.0.4",
+    "vitest": "^4.0.0"
+  },
+  "wireit": {
+    "build": {
+      "command": "tsc -p ./tsconfig.json",
+      "files": [
+        "src/**/*.ts",
+        "src/**/*.mts",
+        "!src/**/*.test.ts",
+        "!src/**/*.test.mts",
+        "package.json",
+        "vite.config.ts",
+        "tsconfig.json"
+      ],
+      "output": [
+        "dist/**"
+      ]
+    },
+    "test:run": {
+      "command": "vitest run --config ./vite.config.ts"
+    },
+    "test": {
+      "command": "vitest --config ./vite.config.ts"
+    }
+  },
+  "scripts": {
+    "build": "wireit",
+    "test:run": "wireit",
+    "test": "wireit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

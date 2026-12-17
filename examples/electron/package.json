@@ -1,0 +1,34 @@
+{
+  "name": "@upscalerjs/examples.electron",
+  "private": true,
+  "version": "1.0.0-beta.10",
+  "description": "Demonstration of Electron integration with UpscalerJS",
+  "main": "index.js",
+  "scripts": {
+    "prebuild": "esbuild src/main.js --bundle --outfile=dist/main.js",
+    "start": "npm run prebuild && electron ."
+  },
+  "@upscalerjs": {
+    "guide": {
+      "frontmatter": {
+        "sidebar_position": 2001,
+        "category": "other",
+        "code_embed": false
+      }
+    }
+  },
+  "author": "Kevin Scott",
+  "license": "MIT",
+  "dependencies": {
+    "@tensorflow/tfjs": "~4.22.0",
+    "esbuild": "^0.18.20",
+    "seedrandom": "^3.0.5",
+    "upscaler": "latest"
+  },
+  "engines": {
+    "npm": ">8.0.0"
+  },
+  "devDependencies": {
+    "electron": "^23.3.12"
+  }
+}

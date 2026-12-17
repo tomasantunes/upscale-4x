@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upscale images 4x</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/alloy.min.css">
+  <style>
+    #bar { width: 0%; transition: width .3s ease; }
+  </style>
+</head>
+<body>
+  <main class="container-960 padding-y-48">
+    <h1 class="h2 margin-bottom-8">Upscale images 4x</h1>
+    <p class="text-muted margin-bottom-24">
+      Upload a .zip with up to 100 images (jpg, png, bmp, gif). Each one is upscaled 4x and
+      you get a .zip of PNGs back. A copy is kept on the server in <code>output_4x_zip</code>.
+    </p>
+
+    <form id="form" class="bg-raised border border-subtle rounded-8 padding-24 flex flex-column flex-gap-16">
+      <label class="flex flex-column flex-gap-8">
+        <span class="font-weight-600">Zip file</span>
+        <input id="file" class="field" type="file" accept=".zip,application/zip" required>
+      </label>
+      <div>
+        <button id="start" class="button bg-primary-1 border-primary-1 text-white hover-bg-primary-2 hover-border-primary-2" type="submit" disabled>
+          Upscale 4x
+        </button>
+      </div>
+    </form>
+
+    <section id="progress" class="bg-raised border border-subtle rounded-8 padding-24 margin-top-16" hidden>
+      <div class="flex flex-justify-between flex-items-center margin-bottom-8">
+        <span id="status" class="font-weight-600">Uploading…</span>
+        <span id="percent" class="text-muted">0%</span>
+      </div>
+      <div class="rounded-4 bg-sunken" role="progressbar" aria-labelledby="status" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track">
+        <div id="bar" class="padding-y-2 rounded-4 bg-primary-1"></div>
+      </div>
+      <p id="detail" class="text-muted text-body-3 margin-top-8"></p>
+    </section>
+
+    <p id="error" class="text-red-1 margin-top-16" role="alert" hidden></p>
+
+    <section id="result" class="bg-raised border border-subtle rounded-8 padding-24 margin-top-16" hidden>
+      <p class="text-green-1 font-weight-600 margin-bottom-8">Done</p>
+      <p id="summary" class="margin-bottom-16"></p>
+      <a id="download" class="button bg-primary-1 border-primary-1 text-white hover-bg-primary-2 hover-border-primary-2" href="#">Download zip</a>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const form = $('form'), fileInput = $('file'), startBtn = $('start');
+
+    fileInput.addEventListener('change', () => { startBtn.disabled = !fileInput.files.length; });
+
+    function setProgress(fraction, status, detail) {
+      const pct = Math.max(0, Math.min(100, Math.round(fraction * 100)));
+      $('bar').style.width = pct + '%';
+      $('track').setAttribute('aria-valuenow', pct);
+      $('percent').textContent = pct + '%';
+      if (status !== undefined) $('status').textContent = status;
+      if (detail !== undefined) $('detail').textContent = detail;
+    }
+
+    function showError(msg) {
+      $('error').textContent = msg;
+      $('error').hidden = false;
+      $('progress').hidden = true;
+      startBtn.disabled = !fileInput.files.length;
+      fileInput.disabled = false;
+    }
+
+    function upload(file) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/jobs');
+        xhr.setRequestHeader('Content-Type', 'application/zip');
+        xhr.setRequestHeader('X-Filename', encodeURIComponent(file.name));
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable) setProgress(e.loaded / e.total, 'Uploading…', `${(e.loaded / 1e6).toFixed(1)} / ${(e.total / 1e6).toFixed(1)} MB`);
+        };
+        xhr.onload = () => {
+          let body = {};
+          try { body = JSON.parse(xhr.responseText); } catch {}
+          xhr.status < 300 ? resolve(body) : reject(new Error(body.error || `Upload failed (${xhr.status}).`));
+        };
+        xhr.onerror = () => reject(new Error('Network error while uploading.'));
+        xhr.send(file);
+      });
+    }
+
+    async function poll(id) {
+      while (true) {
+        const res = await fetch(`/api/jobs/${id}`);
+        const job = await res.json();
+        if (!res.ok) throw new Error(job.error || 'Lost track of the job.');
+
+        if (job.status === 'queued') {
+          setProgress(0, 'Waiting in queue…', `Position ${job.position}`);
+        } else if (job.status === 'processing' && job.done >= job.total) {
+          setProgress(1, 'Building zip…', '');
+        } else if (job.status === 'processing') {
+          const frac = (job.done + job.currentProgress) / job.total;
+          setProgress(frac, `Upscaling image ${job.done + 1} of ${job.total}`, job.current || 'Loading model…');
+        } else if (job.status === 'done') {
+          return job;
+        } else if (job.status === 'error') {
+          throw new Error(job.error || 'Upscaling failed.');
+        }
+        await new Promise((r) => setTimeout(r, 1000));
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      startBtn.disabled = true;
+      fileInput.disabled = true;
+      $('error').hidden = true;
+      $('result').hidden = true;
+      $('progress').hidden = false;
+      setProgress(0, 'Uploading…', '');
+
+      try {
+        const job = await upload(file);
+        const done = await poll(job.id);
+        $('progress').hidden = true;
+        const ok = done.total - done.failed.length;
+        $('summary').textContent = `${ok} of ${done.total} images upscaled.` +
+          (done.failed.length ? ` ${done.failed.length} failed (listed in FAILED.txt inside the zip).` : '') +
+          ` Saved as ${done.outputName}.`;
+        $('download').href = done.downloadUrl;
+        $('result').hidden = false;
+        fileInput.disabled = false;
+        startBtn.disabled = false;
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+  </script>
+</body>
+</html>

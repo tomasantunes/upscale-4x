@@ -1,0 +1,351 @@
+{
+  "private": true,
+  "name": "@upscalerjs/root",
+  "description": "This is the root package.json for the UpscalerJS monorepo. You are probably looking for the package.json located at packages/upscalerjs/package.json",
+  "version": "1.0.0",
+  "author": "Kevin Scott",
+  "license": "MIT",
+  "homepage": "https://github.com/thekevinscott/UpscalerJS",
+  "scripts": {
+    "build": "wireit",
+    "build:models": "wireit",
+    "build:models:esm": "wireit",
+    "build:models:umd": "wireit",
+    "build:models:cjs": "wireit",
+    "bundle:esbuild": "wireit",
+    "bundle:webpack": "wireit",
+    "bundle:umd": "wireit",
+    "bundle:node": "wireit",
+    "dev:browser": "wireit",
+    "dev:node": "wireit",
+    "docs:build": "wireit",
+    "docs:start": "wireit",
+    "preinstall": "wireit",
+    "liteinstall": "wireit",
+    "postinstall": "wireit",
+    "example:start": "wireit",
+    "webapp": "node webapp/server.cjs",
+    "lint": "wireit",
+    "model:write-docs": "wireit",
+    "test:start-test-server": "wireit",
+    "test:integration:browserstack": "wireit",
+    "test:integration:clientside": "wireit",
+    "test:integration:serverside": "wireit",
+    "test:integration:model:clientside": "wireit",
+    "test:integration:model:serverside": "wireit",
+    "test:integration:memory-leaks": "wireit",
+    "test:unit:browser:playwright": "wireit",
+    "test:unit:browser:jest": "wireit",
+    "test:unit:node": "wireit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thekevinscott/UpscalerJS.git"
+  },
+  "peerDependencies": {
+    "@tensorflow/tfjs": "^4.11.0",
+    "@tensorflow/tfjs-node": "^4.11.0",
+    "@tensorflow/tfjs-node-gpu": "^4.11.0"
+  },
+  "devDependencies": {
+    "@internals/bundlers": "workspace:*",
+    "@internals/common": "workspace:*",
+    "@internals/http-server": "workspace:*",
+    "@internals/scripts": "workspace:*",
+    "@internals/test-runner": "workspace:*",
+    "@internals/webdriver": "workspace:*",
+    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "@schemastore/package": "1.0.5",
+    "@tensorflow/tfjs": "~4.22.0",
+    "@tensorflow/tfjs-node": "~4.22.0",
+    "@tensorflow/tfjs-node-gpu": "~4.22.0",
+    "@types/chai": "5.2.3",
+    "@types/chai-as-promised": "8.0.2",
+    "@types/fs-extra": "11.0.4",
+    "@types/inquirer": "9.0.10",
+    "@types/node": "20.5.1",
+    "@types/pixelmatch": "5.2.6",
+    "@types/pngjs": "6.0.5",
+    "@types/selenium-webdriver": "4.35.6",
+    "@types/serve-handler": "6.1.4",
+    "@types/tiny-async-pool": "2.0.3",
+    "@types/yargs": "17.0.35",
+    "chai": "6.2.2",
+    "chai-as-promised": "8.0.2",
+    "dotenv": "17.4.2",
+    "esbuild": "0.28.1",
+    "eslint": "10.8.0",
+    "eslint-config-prettier": "10.1.8",
+    "fs-extra": "11.4.0",
+    "glob": "^13.0.0",
+    "globals": "17.9.0",
+    "inquirer": "14.0.2",
+    "mocha": "11.8.0",
+    "pixelmatch": "7.2.0",
+    "playwright-test": "14.1.15",
+    "pngjs": "7.0.0",
+    "prettier": "3.9.6",
+    "puppeteer": "^25.0.0",
+    "rimraf": "6.1.3",
+    "rollup": "4.62.4",
+    "seedrandom": "3.0.5",
+    "serve": "14.2.6",
+    "serve-handler": "6.1.7",
+    "tiny-async-pool": "2.1.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.1.6",
+    "typescript-eslint": "8.66.0",
+    "uglify-js": "3.19.3",
+    "upscaler": "workspace:*",
+    "vite": "8.2.1",
+    "vitest": "^4.0.0",
+    "yargs": "18.1.0"
+  },
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "dependencies": {
+    "@upscalerjs/esrgan-slim": "workspace:*",
+    "adm-zip": "^0.6.1",
+    "express": "^5.3.0",
+    "wireit": "^0.14.0"
+  },
+  "wireit": {
+    "build": {
+      "command": "pnpm --filter=\"upscaler\" build"
+    },
+    "build:models": {
+      "command": "pnpm --filter=\"./models/**\" build"
+    },
+    "build:models:esm": {
+      "dependencies": [
+        "./models/default-model:build:esm",
+        "./models/pixel-upsampler:build:esm",
+        "./models/maxim-denoising:build:esm",
+        "./models/maxim-deblurring:build:esm",
+        "./models/maxim-dehazing-indoor:build:esm",
+        "./models/maxim-dehazing-outdoor:build:esm",
+        "./models/maxim-deraining:build:esm",
+        "./models/maxim-enhancement:build:esm",
+        "./models/maxim-retouching:build:esm",
+        "./models/esrgan-slim:build:esm",
+        "./models/esrgan-medium:build:esm",
+        "./models/esrgan-thick:build:esm",
+        "./models/esrgan-legacy:build:esm"
+      ]
+    },
+    "build:models:umd": {
+      "dependencies": [
+        "./models/default-model:build:umd",
+        "./models/pixel-upsampler:build:umd",
+        "./models/maxim-denoising:build:umd",
+        "./models/maxim-deblurring:build:umd",
+        "./models/maxim-dehazing-indoor:build:umd",
+        "./models/maxim-dehazing-outdoor:build:umd",
+        "./models/maxim-deraining:build:umd",
+        "./models/maxim-enhancement:build:umd",
+        "./models/maxim-retouching:build:umd",
+        "./models/esrgan-slim:build:umd",
+        "./models/esrgan-medium:build:umd",
+        "./models/esrgan-thick:build:umd",
+        "./models/esrgan-legacy:build:umd"
+      ]
+    },
+    "build:models:cjs": {
+      "dependencies": [
+        "./models/default-model:build:cjs",
+        "./models/pixel-upsampler:build:cjs",
+        "./models/maxim-denoising:build:cjs",
+        "./models/maxim-deblurring:build:cjs",
+        "./models/maxim-dehazing-indoor:build:cjs",
+        "./models/maxim-dehazing-outdoor:build:cjs",
+        "./models/maxim-deraining:build:cjs",
+        "./models/maxim-enhancement:build:cjs",
+        "./models/maxim-retouching:build:cjs",
+        "./models/esrgan-slim:build:cjs",
+        "./models/esrgan-medium:build:cjs",
+        "./models/esrgan-thick:build:cjs",
+        "./models/esrgan-legacy:build:cjs"
+      ]
+    },
+    "dev:browser": {
+      "command": "pnpm --filter=\"@upscalerjs/dev-browser\" run dev"
+    },
+    "dev:node": {
+      "command": "pnpm --filter=\"@upscalerjs/dev-node\" run dev"
+    },
+    "docs:build": {
+      "command": "pnpm --filter=\"@upscalerjs/docs\" build"
+    },
+    "docs:start": {
+      "command": "pnpm --filter=\"@upscalerjs/docs\" start"
+    },
+    "preinstall": {
+      "command": "npx only-allow pnpm"
+    },
+    "liteinstall": {
+      "command": "pnpm --filter=!\"@upscalerjs/docs\" --filter=!\"@upscalerjs/examples.*\" install"
+    },
+    "postinstall": {
+      "dependencies": [
+        "./models/default-model:build"
+      ]
+    },
+    "example:start": {
+      "command": "pnpm --filter @upscalerjs/scripts example:start",
+      "dependencies": [
+        "./internals/common:build",
+        "./packages/upscalerjs:build"
+      ]
+    },
+    "lint": {
+      "command": "pnpm --parallel --filter=!./models/**/dist/** lint"
+    },
+    "model:write-docs": {
+      "command": "pnpm --filter @upscalerjs/scripts model:write-docs"
+    },
+    "bundle:esbuild": {
+      "command": "pnpm --filter @internals/bundlers run-bundle -- esbuild",
+      "dependencies": [
+        "./packages/upscalerjs:build:browser:esm",
+        "build:models:esm"
+      ],
+      "files": [
+        "./package.json"
+      ],
+      "output": [
+        "tmp/bundlers/esbuild/**/*",
+        "!tmp/bundlers/esbuild/node_modules"
+      ]
+    },
+    "bundle:webpack": {
+      "command": "pnpm --filter @internals/bundlers run-bundle -- webpack",
+      "dependencies": [
+        "./packages/upscalerjs:build:browser:esm",
+        "build:models:esm"
+      ],
+      "files": [
+        "./package.json"
+      ],
+      "output": [
+        "tmp/bundlers/webpack/**/*",
+        "!tmp/bundlers/webpack/node_modules"
+      ]
+    },
+    "bundle:node": {
+      "command": "pnpm --filter @internals/bundlers run-bundle -- node",
+      "dependencies": [
+        "./packages/upscalerjs:build:node",
+        "./packages/upscalerjs:build:node-gpu",
+        "build:models:cjs"
+      ],
+      "files": [
+        "./package.json"
+      ],
+      "output": [
+        "tmp/bundlers/node/**/*",
+        "!tmp/bundlers/node/node_modules"
+      ]
+    },
+    "bundle:umd": {
+      "command": "pnpm --filter @internals/bundlers run-bundle -- umd",
+      "dependencies": [
+        "./packages/upscalerjs:build:browser:umd",
+        "build:models:umd"
+      ],
+      "files": [
+        "./package.json"
+      ],
+      "output": [
+        "tmp/bundlers/umd/**/*"
+      ]
+    },
+    "test:start-test-server": {
+      "command": "ts-node test/lib/start-test-server.ts"
+    },
+    "test:integration:browserstack": {
+      "command": "ESBUILD_DIST_FOLDER=./tmp/bundlers/esbuild/dist vitest -c ./test/integration/browserstack/vite.config.mts",
+      "dependencies": [
+        "./internals/common:build",
+        "./internals/webdriver:build",
+        "./internals/http-server:build",
+        "./internals/test-runner:build",
+        "./packages/upscalerjs:build:browser",
+        "build:models:esm",
+        "bundle:esbuild"
+      ]
+    },
+    "test:integration:clientside": {
+      "command": "ROOT_BUNDLER_OUTPUT_DIR=./tmp/bundlers vitest -c ./test/integration/clientside/vite.config.mts",
+      "dependencies": [
+        "./internals/common:build",
+        "./internals/http-server:build",
+        "./internals/test-runner:build",
+        "./packages/upscalerjs:build:browser",
+        "build:models:esm",
+        "build:models:umd",
+        "bundle:webpack",
+        "bundle:esbuild",
+        "bundle:umd"
+      ]
+    },
+    "test:integration:serverside": {
+      "command": "NODE_DIST_FOLDER=./tmp/bundlers/node vitest -c ./test/integration/serverside/vite.config.mts",
+      "dependencies": [
+        "./internals/common:build",
+        "./internals/test-runner:build",
+        "./packages/upscalerjs:build:node-gpu",
+        "./packages/upscalerjs:build:node",
+        "build:models:cjs",
+        "bundle:node"
+      ]
+    },
+    "test:integration:model:clientside": {
+      "command": "UMD_DIST_FOLDER=./tmp/bundlers/umd/dist ESBUILD_DIST_FOLDER=./tmp/bundlers/esbuild/dist vitest -c ./test/integration/model/vite.config.clientside.mts",
+      "dependencies": [
+        "./internals/common:build",
+        "./internals/http-server:build",
+        "./internals/test-runner:build",
+        "./packages/upscalerjs:build:browser",
+        "build:models:esm",
+        "build:models:cjs",
+        "bundle:esbuild",
+        "bundle:umd"
+      ]
+    },
+    "test:integration:model:serverside": {
+      "command": "USE_GPU=0 NODE_DIST_FOLDER=./tmp/bundlers/node vitest -c ./test/integration/model/vite.config.serverside.mts",
+      "dependencies": [
+        "./internals/common:build",
+        "./internals/http-server:build",
+        "./internals/test-runner:build",
+        "./packages/upscalerjs:build:node-gpu",
+        "./packages/upscalerjs:build:node",
+        "build:models:cjs",
+        "bundle:node"
+      ]
+    },
+    "test:integration:memory-leaks": {
+      "command": "ESBUILD_DIST_FOLDER=./tmp/bundlers/esbuild/dist vitest -c ./test/integration/memory/vite.config.mts",
+      "dependencies": [
+        "./internals/common:build",
+        "./internals/http-server:build",
+        "./internals/test-runner:build",
+        "./internals/bundlers:build",
+        "./packages/upscalerjs:build:browser",
+        "build:models:esm",
+        "bundle:esbuild"
+      ]
+    },
+    "test:unit:browser:playwright": {
+      "command": "pnpm --filter upscaler test:unit:browser:playwright"
+    },
+    "test:unit:browser:jest": {
+      "command": "pnpm --filter upscaler test:unit:browser:jest"
+    },
+    "test:unit:node": {
+      "command": "pnpm --filter upscaler test:unit:node"
+    }
+  }
+}

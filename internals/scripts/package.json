@@ -1,0 +1,121 @@
+{
+  "name": "@internals/scripts",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Scripts for managing the UpscalerJS Repo",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "author": "Kevin Scott",
+  "license": "MIT",
+  "dependencies": {
+    "@internals/common": "workspace:*",
+    "typedoc": "^0.24.8"
+  },
+  "scripts": {
+    "write:docs:check-tense": "wireit",
+    "write:docs:guides": "wireit",
+    "write:docs:models": "wireit",
+    "write:docs:api": "wireit",
+    "write:model:docs": "wireit",
+    "write:model:folder": "wireit",
+    "start:guide": "wireit",
+    "validate": "wireit",
+    "build": "wireit",
+    "copy-files": "wireit",
+    "test:run": "wireit",
+    "test": "wireit"
+  },
+  "wireit": {
+    "validate": {
+      "command": "node ./dist/bin/validate/index.js",
+      "dependencies": [
+        "build"
+      ]
+    },
+    "write:docs:check-tense": {
+      "command": "node ./dist/bin/write/docs/check-tense.js",
+      "dependencies": [
+        "build"
+      ]
+    },
+    "write:docs:guides": {
+      "command": "node ./dist/bin/write/docs/guides/index.js",
+      "dependencies": [
+        "build"
+      ]
+    },
+    "write:docs:models": {
+      "command": "node ./dist/bin/write/docs/models/index.js",
+      "dependencies": [
+        "build"
+      ]
+    },
+    "write:docs:api": {
+      "command": "node ./dist/bin/write/docs/api/index.js",
+      "dependencies": [
+        "../../packages/upscalerjs:build:browser:esm",
+        "../../packages/upscalerjs:build:node",
+        "build"
+      ]
+    },
+    "write:model:docs": {
+      "command": "node ./dist/bin/write/model/docs/index.js",
+      "dependencies": [
+        "build"
+      ]
+    },
+    "write:model:folder": {
+      "command": "node ./dist/bin/write/model/folder/index.js",
+      "dependencies": [
+        "build"
+      ]
+    },
+    "start:guide": {
+      "command": "node ./dist/bin/start/guide.js",
+      "dependencies": [
+        "build"
+      ]
+    },
+    "build": {
+      "command": "pnpm copy-files && tsc -p ./tsconfig.json",
+      "dependencies": [
+        "../common:build"
+      ],
+      "files": [
+        "src/**/*.ts",
+        "!src/**/*.test.ts",
+        "**/_templates/**/*.ejs",
+        "package.json",
+        "vite.config.ts",
+        "tsconfig.json"
+      ],
+      "output": [
+        "dist/**"
+      ]
+    },
+    "copy-files": {
+      "command": "rsync -avmq --include='*.ejs' -f 'hide,! */' ./src/ ./dist"
+    },
+    "test:run": {
+      "command": "vitest run --config ./vite.config.ts",
+      "dependencies": [
+        "../common:build"
+      ]
+    },
+    "test": {
+      "command": "vitest --config ./vite.config.ts",
+      "dependencies": [
+        "../common:build"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "vitest": "^4.0.0",
+    "wireit": "^0.14.13"
+  }
+}

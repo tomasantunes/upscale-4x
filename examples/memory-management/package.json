@@ -1,0 +1,28 @@
+{
+  "name": "@upscalerjs/examples.memory-management",
+  "private": true,
+  "version": "1.0.0-beta.10",
+  "description": "Demonstration of memory management with UpscalerJS",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx vite"
+  },
+  "author": "Kevin Scott",
+  "license": "MIT",
+  "dependencies": {
+    "@tensorflow/tfjs": "~4.22.0",
+    "seedrandom": "^3.0.5",
+    "upscaler": "latest"
+  },
+  "engines": {
+    "npm": ">8.0.0"
+  },
+  "@upscalerjs": {
+    "guide": {
+      "frontmatter": {
+        "sidebar_position": 105,
+        "parent": "performance"
+      }
+    }
+  }
+}

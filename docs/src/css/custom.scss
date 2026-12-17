@@ -1,0 +1,156 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: -webkit-fill-available;
+  min-height: 100vh;
+}
+
+html {
+  height: -webkit-fill-available;
+}
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #2857a4;
+  --ifm-color-primary-dark: #244e94;
+  --ifm-color-primary-darker: #224a8b;
+  --ifm-color-primary-darkest: #1c3d73;
+  --ifm-color-primary-light: #2c60b4;
+  --ifm-color-primary-lighter: #2e64bd;
+  --ifm-color-primary-lightest: #3a73cf;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  --off-background-color: white;
+  --cta-background-color: rgba(57, 96, 174, 0.4);
+  --header-color: #303C50;
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #7fa5f0;
+  --ifm-color-primary-dark: #5e8eec;
+  --ifm-color-primary-darker: #4e82ea;
+  --ifm-color-primary-darkest: #4e82ea;
+  --ifm-color-primary-light: #a0bcf4;
+  --ifm-color-primary-lighter: #b0c8f6;
+  --ifm-color-primary-lightest: #e2eafc;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
+  --off-background-color: rgb(21, 37, 57);
+  --cta-background-color: rgb(3, 11, 20);
+  --header-color: hsl(220, 79%, 89%);
+}
+
+html[data-theme='dark'] {
+  --ifm-background-color: #283339;
+  --ifm-background-surface-color: #011627;
+}
+
+html {
+  article {
+    font-size: 120%;
+  }
+}
+
+.main-wrapper {
+  display: flex;
+}
+
+.gray {
+  opacity: 0.6;
+}
+
+.footer__copyright {
+  opacity: 0.4;
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--header-color);
+}
+
+@media screen and (max-width: 996px) {
+  :global {
+    .row {
+      margin-right: 0;
+      margin-left: 0;
+    }
+  }
+}
+
+.markdown h1 {
+  --ifm-h1-font-size: 3rem;
+  margin-bottom: calc( var(--ifm-h1-vertical-rhythm-bottom) * var(--ifm-leading) );
+}
+
+figure {
+  text-align: center;
+
+  figcaption {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.6;
+  }
+}
+
+ul {
+  li {
+    h1,h2,h3,h4,h5,h6 {
+      line-height: var(--ifm-list-left-padding);
+      margin-bottom: 0;
+    }
+  }
+}
+
+
+article[itemprop="blogPost"] {
+  // font-size: 90%;
+
+  h2 {
+    font-size: 2.0rem;
+  }
+
+  &.margin-bottom--xl {
+    margin-bottom: 3rem !important;
+
+  }
+
+  footer.docusaurus-mt-lg {
+    margin-top: 1rem;
+  }
+}
+
+a.docs-link {
+  display: none;
+}
+
+blockquote p {
+  opacity: .7;
+  font-size: 120%;
+  line-height: 1.4;
+}
+
+  sl-button::part(base) {
+    background-color: #7fa5f0;
+    border: 1px solid #7fa5f0;
+    border-radius: 6.4px;
+    color: black;
+    cursor: pointer;
+    font-size: 18.9px;
+    font-weight: 700;
+    // padding: 8.1px 32.4px;
+    text-align: center;
+    justify-content: center;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    white-space: nowrap;
+    transition-duration: 0.2s;
+    transition-timing-function: cubic-bezier(0.08, 0.52, 0.52, 1);
+  }

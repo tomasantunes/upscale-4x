@@ -1,0 +1,5 @@
+*.tsbuildinfo
+tmp
+scaffolder.ts
+test
+.DS_Store

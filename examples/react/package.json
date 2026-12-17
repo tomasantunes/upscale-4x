@@ -1,0 +1,45 @@
+{
+  "name": "@upscalerjs/examples.react-demo",
+  "private": true,
+  "description": "Demonstration of React integration with UpscalerJS",
+  "main": "index.js",
+  "dependencies": {
+    "@babel/plugin-syntax-flow": "^7.22.5",
+    "@babel/plugin-transform-react-jsx": "^7.22.5",
+    "@tensorflow/tfjs": "~4.22.0",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-dropzone": "^11.7.1",
+    "react-scripts": "5.0.0",
+    "seedrandom": "^3.0.5",
+    "typescript": "^5.1.6",
+    "upscaler": "latest"
+  },
+  "scripts": {
+    "dev": "react-scripts start"
+  },
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "version": "1.0.0-beta.10",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "@upscalerjs": {
+    "guide": {
+      "frontmatter": {
+        "sidebar_position": 303,
+        "parent": "implementations"
+      }
+    }
+  }
+}
