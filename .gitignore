@@ -1,0 +1,63 @@
+node_modules
+dist
+.worktrees
+examples/**/package-lock.json
+examples/**/dist
+examples/**/.cache
+coverage
+.DS_Store
+local.log
+browserstack.err
+.env
+env
+log
+results
+credentials.yml
+diff.png
+upscaled.png
+scratch
+*.generated.ts
+.vscode
+yarn-error.log
+.yarnrc
+.parcel-cache
+*.tsbuildinfo
+.npmrc
+.yarn
+.pnpm-debug.log
+umd-tmp
+*.tgz
+yarn.lock
+test/**/package-lock.json
+test-output
+tmp
+.nyc_output
+output.json
+service-account.json
+.pnpm-store
+.ipynb_checkpoints
+notebooks
+.wireit
+notes/local.md
+.claude
+
+# Local images: inputs and 4x outputs of upscale.cjs (e.g. images1, images1_4x).
+# Anchored to the repo root so docs/model images stay tracked.
+/images*/
+/*_4x/
+
+# webapp: result zips (uploads go to the OS temp dir, not the repo)
+/output_4x_zip/
+
+# Pretrained model weights: keep only esrgan-slim (used by webapp/ and
+# upscale.cjs) and default-model (a dependency of the upscaler package).
+# The other model packages stay (package.json, src) so `pnpm install` still
+# resolves their workspace:* references; only their weight files are dropped.
+/models/*/models/
+!/models/esrgan-slim/models/
+!/models/default-model/models/
+
+# Logs and editor files
+*.log
+npm-debug.log*
+.idea
